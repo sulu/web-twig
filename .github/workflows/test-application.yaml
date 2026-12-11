@@ -22,17 +22,11 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - php-version: '7.1'
+                    - php-version: '8.1'
                       dependency-versions: 'lowest'
-                      tools: 'composer:v1'
-                      env:
-                          SYMFONY_DEPRECATIONS_HELPER: disabled
-
-                    - php-version: '8.0'
-                      dependency-versions: 'highest'
                       tools: 'composer:v2'
                       env:
-                          SYMFONY_DEPRECATIONS_HELPER: weak
+                          SYMFONY_DEPRECATIONS_HELPER: disabled
 
                     - php-version: '8.3'
                       dependency-versions: 'highest'
@@ -41,6 +35,18 @@ jobs:
                           SYMFONY_DEPRECATIONS_HELPER: weak
 
                     - php-version: '8.4'
+                      dependency-versions: 'highest'
+                      tools: 'composer:v2'
+                      env:
+                          SYMFONY_DEPRECATIONS_HELPER: weak
+
+                    - php-version: '8.5'
+                      dependency-versions: 'highest'
+                      tools: 'composer:v2'
+                      env:
+                          SYMFONY_DEPRECATIONS_HELPER: weak
+
+                    - php-version: '8.6'
                       dependency-versions: 'highest'
                       tools: 'composer:v2'
                       env:
