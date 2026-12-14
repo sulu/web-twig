@@ -209,6 +209,11 @@ class ImageExtension extends AbstractExtension
         // Thumbnails exists all times - it only can be empty.
         $thumbnails = $propertyAccessor->getValue($media, 'thumbnails');
 
+        // Media without image formats (e.g. a PDF or video) has no image to render.
+        if (empty($thumbnails)) {
+            return '';
+        }
+
         // If attributes is an string, convert it to an array (like '{{ get_image_tag(media, '650x') }}').
         if (\is_string($attributes)) {
             $attributes = [

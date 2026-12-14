@@ -111,6 +111,20 @@ class ImageExtensionTest extends TestCase
         );
     }
 
+    public function testImageTagWithoutThumbnails(): void
+    {
+        $imageExtension = new ImageExtension('/lazy');
+
+        $document = [
+            'title' => 'Title',
+            'mimeType' => 'application/pdf',
+            'thumbnails' => [],
+        ];
+
+        $this->assertSame('', $imageExtension->getImage($document, 'sulu-100x100'));
+        $this->assertSame('', $imageExtension->getLazyImage($document, 'sulu-100x100'));
+    }
+
     public function testComplexImageTag(): void
     {
         $imageExtension = new ImageExtension('/lazy');
